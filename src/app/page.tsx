@@ -11,6 +11,7 @@ const SkillSparks = () => {
   const [showTransition, setShowTransition] = useState(false);
   const [showLevelComplete, setShowLevelComplete] = useState(false);
   const [completedCategories, setCompletedCategories] = useState<string[]>([]);
+  const [userName, setUserName] = useState('');
 
   const categories = [
     {
@@ -388,10 +389,12 @@ const SkillSparks = () => {
         <div className="mb-6 relative">
           <div className="absolute inset-0 bg-gradient-to-r from-purple-50 to-pink-50 rounded-2xl opacity-50"></div>
           <p className="relative text-gray-700 text-sm sm:text-base leading-relaxed text-center p-4">
-            Temukan potensi tersembunyi Anda melalui asesmen karir inovatif dengan pendekatan
-            <span className="font-semibold text-purple-600"> gamifikasi </span>
+            Skill Sparks merupakan asesmen karir inovatif dan relevan dengan kebutuhan siswa. 
+            Memakai pendekatan
+            <span className="font-semibold text-purple-600"> gamefikasi </span>
             dan teori
-            <span className="font-semibold text-pink-600"> multiple intelligence</span>.
+            <span className="font-semibold text-pink-600"> multiple intelligence</span>, 
+            Skill Spark memfasilitasi pemahaman diri dan pengalaman eksplorasi karir yang menyenangkan.
           </p>
         </div>
 
@@ -421,7 +424,7 @@ const SkillSparks = () => {
         <div className="relative">
           <div className="absolute inset-0 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full blur-lg opacity-30 animate-pulse"></div>
           <button
-            onClick={() => setCurrentScreen('quiz')}
+            onClick={() => setCurrentScreen('name')}
             className="relative w-full bg-gradient-to-r from-purple-600 via-pink-600 to-orange-500 text-white py-4 px-8 rounded-full text-lg font-bold hover:from-purple-700 hover:via-pink-700 hover:to-orange-600 transform hover:scale-105 transition-all duration-300 shadow-2xl flex items-center justify-center gap-3 animate-pulse"
           >
             <Sparkles className="w-5 h-5 animate-spin" style={{ animationDuration: '2s' }} />
@@ -437,6 +440,97 @@ const SkillSparks = () => {
       </div>
     </div>
   );
+
+  const NameInputScreen = () => {
+    const [inputName, setInputName] = useState('');
+
+    const handleSubmit = () => {
+      if (inputName.trim()) {
+        setUserName(inputName.trim());
+        setCurrentScreen('quiz');
+      }
+    };
+
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-purple-900 via-purple-600 to-pink-600 flex items-center justify-center p-4 overflow-hidden relative">
+        {/* Animated Background */}
+        <div className="absolute inset-0">
+          {[...Array(30)].map((_, i) => (
+            <div
+              key={`name-sparkle-${i}`}
+              className="absolute w-1 h-1 bg-white rounded-full animate-pulse"
+              style={{
+                top: `${Math.random() * 100}%`,
+                left: `${Math.random() * 100}%`,
+                animationDelay: `${Math.random() * 3}s`,
+                animationDuration: `${2 + Math.random() * 2}s`,
+                opacity: Math.random() * 0.6 + 0.2
+              }}
+            ></div>
+          ))}
+        </div>
+
+        {/* Main Content Card */}
+        <div className="max-w-md w-full bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl p-6 sm:p-8 transform hover:scale-105 transition-all duration-500 relative z-10 border border-white/20">
+          {/* Logo Section */}
+          <div className="flex justify-center mb-6 relative">
+            <div className="absolute inset-0 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full blur-2xl opacity-30 animate-pulse"></div>
+            <div className="relative bg-gradient-to-br from-purple-500 via-pink-500 to-orange-500 p-4 rounded-full animate-pulse shadow-2xl">
+              <Sparkles className="w-12 h-12 text-white animate-spin" style={{ animationDuration: '4s' }} />
+            </div>
+          </div>
+
+          {/* Title */}
+          <div className="text-center mb-6">
+            <h1 className="text-3xl sm:text-4xl font-black mb-2 bg-gradient-to-r from-purple-600 via-pink-600 to-orange-600 bg-clip-text text-transparent animate-pulse">
+              Selamat Datang!
+            </h1>
+            <div className="w-20 h-1 bg-gradient-to-r from-purple-500 to-pink-500 mx-auto rounded-full animate-pulse"></div>
+          </div>
+
+          {/* Description */}
+          <div className="mb-6 relative">
+            <div className="absolute inset-0 bg-gradient-to-r from-purple-50 to-pink-50 rounded-2xl opacity-50"></div>
+            <p className="relative text-gray-700 text-sm sm:text-base leading-relaxed text-center p-4">
+              Masukkan nama Anda untuk memulai perjalanan menuju pemahaman diri yang lebih dalam
+            </p>
+          </div>
+
+          {/* Name Input */}
+          <div className="mb-6">
+            <input
+              type="text"
+              value={inputName}
+              onChange={(e) => setInputName(e.target.value)}
+              onKeyPress={(e) => e.key === 'Enter' && handleSubmit()}
+              placeholder="Masukkan nama Anda..."
+              className="w-full px-4 py-4 rounded-2xl border-2 border-purple-200 focus:border-purple-500 focus:outline-none text-gray-700 font-medium text-center bg-white/80 backdrop-blur-sm transition-all duration-300 shadow-lg"
+              autoFocus
+            />
+          </div>
+
+          {/* Start Button */}
+          <div className="relative">
+            <div className="absolute inset-0 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full blur-lg opacity-30 animate-pulse"></div>
+            <button
+              onClick={handleSubmit}
+              disabled={!inputName.trim()}
+              className={`relative w-full py-4 px-8 rounded-full text-lg font-bold transform transition-all duration-300 shadow-2xl flex items-center justify-center gap-3 ${
+                inputName.trim()
+                  ? 'bg-gradient-to-r from-purple-600 via-pink-600 to-orange-500 text-white hover:from-purple-700 hover:via-pink-700 hover:to-orange-600 hover:scale-105 animate-pulse'
+                  : 'bg-gray-300 text-gray-500 cursor-not-allowed'
+              }`}
+            >
+              <Sparkles className="w-5 h-5 animate-spin" style={{ animationDuration: '2s' }} />
+              Mulai Asesmen
+              <ArrowRight className="w-5 h-5 animate-bounce" style={{ animationDelay: '0.5s' }} />
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  };
+
   const QuizScreen = () => {
     const category = categories[currentCategory];
     const Icon = category.icon;
@@ -1144,6 +1238,9 @@ const SkillSparks = () => {
                   🎊 Hasil Asesmen 🎊
                 </h1>
                 <div className="w-32 h-1 bg-gradient-to-r from-purple-500 to-pink-500 mx-auto rounded-full animate-pulse mb-4"></div>
+                {userName && (
+                  <h2 className="text-2xl font-bold text-purple-700 mb-2">Selamat {userName}!</h2>
+                )}
                 <p className="text-gray-600 text-lg font-semibold">Temukan potensi tersembunyi Anda dan raih masa depan gemilang!</p>
               </div>
             </div>
@@ -1330,6 +1427,7 @@ const SkillSparks = () => {
                       setCurrentQuestion(0);
                       setAnswers({});
                       setCompletedCategories([]);
+                      setUserName('');
                     }}
                     className="relative w-full bg-gradient-to-r from-purple-600 via-pink-600 to-orange-500 text-white py-4 px-8 rounded-full text-lg font-bold hover:from-purple-700 hover:via-pink-700 hover:to-orange-600 transform hover:scale-105 transition-all duration-300 shadow-2xl flex items-center justify-center gap-3 animate-pulse"
                   >
@@ -1350,6 +1448,7 @@ const SkillSparks = () => {
     <div className="font-sans">
       {currentScreen === 'splash' && <SplashScreen />}
       {currentScreen === 'intro' && <IntroScreen />}
+      {currentScreen === 'name' && <NameInputScreen />}
       {currentScreen === 'quiz' && <QuizScreen />}
       {currentScreen === 'results' && <ResultsScreen />}
     </div>
